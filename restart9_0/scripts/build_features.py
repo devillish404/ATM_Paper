@@ -16,9 +16,9 @@ from scipy.spatial import cKDTree
 R9 = Path(__file__).resolve().parents[1]
 PROJECT = R9.parent
 RAW = R9 / "data/raw"
-R7 = PROJECT / "restart7_0/results/phase3/data"
-OSM_SITES = PROJECT / "restart6_0/data/raw/osm_v2"
-R8 = PROJECT / "restart8_0/attribute_search/attributes.csv"
+R7 = PROJECT / "archive/restart7_0/results/phase3/data"
+OSM_SITES = PROJECT / "archive/restart6_0/data/raw/osm_v2"
+R8 = PROJECT / "archive/restart8_0/attribute_search/attributes.csv"
 OUT = R9 / "results"
 CITY_KEY = {"New York City": "nyc", "Chicago": "chicago", "Los Angeles": "la"}
 EPSG = {"New York City": 32618, "Chicago": 32616, "Los Angeles": 32611}

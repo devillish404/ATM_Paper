@@ -1,12 +1,12 @@
 # Files larger than 100 MB (100,000,000 bytes).
 # Git cannot match file size; add new oversized files here as needed.
-/phase_1_2_package.zip
-/data/processed/crime_events_2024_2025.csv
-/data/processed/event_atm_links.csv
-/data/processed/event_atm_links_historical.csv
-/restart_3_0/data/processed/crime_events_2023_2025.csv
-/restart_2024_2025/data/processed/crime_events_2023_2025.csv
-/restart5_0/data/processed/event_atm_links.csv
+/archive/phase_1_2_package.zip
+/archive/data/processed/crime_events_2024_2025.csv
+/archive/data/processed/event_atm_links.csv
+/archive/data/processed/event_atm_links_historical.csv
+/archive/restart_3_0/data/processed/crime_events_2023_2025.csv
+/archive/restart_2024_2025/data/processed/crime_events_2023_2025.csv
+/archive/restart5_0/data/processed/event_atm_links.csv
 
 # Python build caches are not research artifacts.
 __pycache__/

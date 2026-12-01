@@ -17,7 +17,7 @@ KEY = {"New York City": "nyc", "Chicago": "chicago", "Los Angeles": "la"}
 
 
 def names(city):
-    f = pq.read_table(PROJECT / f"restart6_0/data/raw/osm_v2/{KEY[city]}/2024-12-15.parquet").to_pandas()
+    f = pq.read_table(PROJECT / f"archive/restart6_0/data/raw/osm_v2/{KEY[city]}/2024-12-15.parquet").to_pandas()
     out = {}
     for t, i, tags in zip(f.osm_type, f.osm_id, f.tags):
         tg = dict(tags)
@@ -28,8 +28,8 @@ def names(city):
 def main():
     p = pd.read_csv(R9 / "results/predictions.csv")
     p = p[p.outcome == "O1"]
-    lk = pd.read_csv(PROJECT / "restart7_0/results/phase3/data/site_lookup_and_quality.csv", dtype=str)
-    oc = pd.read_csv(PROJECT / "restart7_0/results/phase3/data/outcomes.csv", usecols=["row_id", "recorded_count_50m"])
+    lk = pd.read_csv(PROJECT / "archive/restart7_0/results/phase3/data/site_lookup_and_quality.csv", dtype=str)
+    oc = pd.read_csv(PROJECT / "archive/restart7_0/results/phase3/data/outcomes.csv", usecols=["row_id", "recorded_count_50m"])
     OUT.mkdir(parents=True, exist_ok=True)
     lines = ["# Ranked 2025 predictions (frozen Restart 9 run)", "",
              "Outcome: any robbery or burglary within 50 m of the ATM in 2025. Main score = past-crime logistic model "

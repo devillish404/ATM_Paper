@@ -23,7 +23,7 @@ import xgb_env_only as xe  # noqa: E402
 from evaluate import p4  # noqa: E402
 
 OUT = ev.R9 / "results/env_only/density_transit"
-R7 = ev.PROJECT / "restart7_0/results/phase3/data"
+R7 = ev.PROJECT / "archive/restart7_0/results/phase3/data"
 NEW = ["log1p_population_density", "log1p_housing_density", "log1p_transit_service_density", "log1p_transit_stop_distance"]
 SETS = {"E19": eo.COLS + NEW, "E4": NEW}
 tw.NICE.update({"log1p_population_density": "Population density", "log1p_housing_density": "Housing density",

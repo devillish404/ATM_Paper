@@ -17,11 +17,11 @@ from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_s
 
 R9 = Path(__file__).resolve().parents[1]
 PROJECT = R9.parent
-sys.path.insert(0, str(PROJECT / "restart7_0/phase4"))
+sys.path.insert(0, str(PROJECT / "archive/restart7_0/phase4"))
 import run as p4  # noqa: E402  R7 hashfold, distances, purge, class_ok, logistic, weighted_ap, bootstrap_weights
 
 OUT = R9 / "results"
-R7 = PROJECT / "restart7_0/results/phase3/data"
+R7 = PROJECT / "archive/restart7_0/results/phase3/data"
 BASE = ["log1p_prior_local_50m_retrospective", "log1p_prior_annulus_200_500m_retrospective"]
 A = ["log1p_bars_250m", "log1p_dist_bar_m", "log1p_liquor_250m", "log1p_dist_liquor_m", "log1p_light_outage_311_100m",
      "log1p_night_poi_250m", "log1p_poi_24_7_250m", "log1p_dist_rail_m", "log1p_dist_police_m", "log1p_dist_highway_m",
@@ -75,7 +75,7 @@ def load():
     lookup = pd.read_csv(R7 / "site_lookup_and_quality.csv", dtype=str)
     feats = pd.read_csv(R9 / "results/features_r9.csv").drop(columns=["city", "outcome_year"])
     o1 = pd.read_csv(R7 / "outcomes.csv", usecols=["row_id", "recorded_any_50m"])
-    o2 = pd.read_csv(PROJECT / "restart8_0/attribute_search/attributes.csv", usecols=["row_id", "atm_premise_any_100m"])
+    o2 = pd.read_csv(PROJECT / "archive/restart8_0/attribute_search/attributes.csv", usecols=["row_id", "atm_premise_any_100m"])
     d = feats.merge(lookup, on="row_id").merge(o1, on="row_id").merge(o2, on="row_id", how="left")
     d["outcome_year"] = d.outcome_year.astype(int)
     d = d.sort_values("row_id").reset_index(drop=True)

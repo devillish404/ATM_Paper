@@ -127,7 +127,7 @@ reconstruct 2023/2024 licence status.
 ```bash
 python -m venv .venv9 && .venv9/bin/pip install -r restart9_0/requirements.txt
 .venv9/bin/python -m unittest discover -s restart9_0/tests -v
-.venv9/bin/python -I restart9_0/scripts/acquire.py        # skips cached files; OSM needs restart6_0/apikey.txt
+.venv9/bin/python -I restart9_0/scripts/acquire.py        # skips cached files; OSM needs archive/restart6_0/apikey.txt
 .venv9/bin/python -I restart9_0/scripts/build_features.py
 .venv9/bin/python -I restart9_0/scripts/evaluate.py
 ```

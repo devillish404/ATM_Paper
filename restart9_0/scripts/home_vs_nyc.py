@@ -31,12 +31,12 @@ import env_only as eo  # noqa: E402
 import evaluate as ev  # noqa: E402
 from evaluate import p4  # noqa: E402
 
-spec = importlib.util.spec_from_file_location("team", ev.PROJECT / "restart6_0/analysis/chicago_xgboost/pipeline.py")
+spec = importlib.util.spec_from_file_location("team", ev.PROJECT / "archive/restart6_0/analysis/chicago_xgboost/pipeline.py")
 team = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(team)
 
 OUT = ev.R9 / "results/home_vs_nyc"
-R7 = ev.PROJECT / "restart7_0/results/phase3/data"
+R7 = ev.PROJECT / "archive/restart7_0/results/phase3/data"
 E107 = __import__("json").loads((R7 / "feature_schema.json").read_text())["expanded_environment_predictors"]
 E19 = eo.COLS + ed.NEW
 SETS = {"CRIME": ev.BASE, "E19": E19, "E107": E107, "CRIME+E19": ev.BASE + E19, "CRIME+E107": ev.BASE + E107}

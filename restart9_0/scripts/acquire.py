@@ -16,7 +16,7 @@ import requests
 R9 = Path(__file__).resolve().parents[1]
 PROJECT = R9.parent
 RAW = R9 / "data/raw"
-LOOKUP = PROJECT / "restart7_0/results/phase3/data/site_lookup_and_quality.csv"
+LOOKUP = PROJECT / "archive/restart7_0/results/phase3/data/site_lookup_and_quality.csv"
 SNAPSHOTS = ("2023-12-15", "2024-12-15")  # preceding December for outcome years 2024, 2025
 CITY_KEY = {"New York City": "nyc", "Chicago": "chicago", "Los Angeles": "la"}
 MARGIN_DEG = 0.07  # ~6 km, covers the 5 km distance cap
@@ -65,7 +65,7 @@ def bboxes():
 
 
 V2 = "https://api.heigit.org/ohsome-api/v2/extraction/features.parquet"
-KEY_FILE = PROJECT / "restart6_0/apikey.txt"  # gitignored; value never printed or saved
+KEY_FILE = PROJECT / "archive/restart6_0/apikey.txt"  # gitignored; value never printed or saved
 
 
 def ohsome_v2(path, bbox, snap, filt):
